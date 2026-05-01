@@ -1,0 +1,18 @@
+# Local debug dumps and sensitive portal/session artifacts
+cookies.txt
+*_dump.html
+get1.html
+post1.html
+
+# macOS / Xcode local state
+.DS_Store
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Android local state and build outputs
+android/.gradle/
+android/.idea/
+android/local.properties
+android/**/build/
+android/.kotlin/
