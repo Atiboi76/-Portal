@@ -13,8 +13,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
 private val CubisDarkColorScheme = darkColorScheme(
-    primary = CUGreen,
-    onPrimary = Color.White,
+    primary = CULightGreen,
+    onPrimary = Color.Black,
     primaryContainer = CUDarkGreen,
     onPrimaryContainer = CULightGreen,
     secondary = CULightGreen,
@@ -88,4 +88,9 @@ fun CubisTheme(
         typography = Typography,
         content = content
     )
+}
+
+@Composable
+fun cubisReadableGreen(): Color {
+    return if (isSystemInDarkTheme()) CULightGreen else CUGreen
 }

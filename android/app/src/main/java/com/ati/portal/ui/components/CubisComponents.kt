@@ -121,7 +121,7 @@ fun CubisCard(
 fun CubisPill(
     text: String,
     modifier: Modifier = Modifier,
-    tint: Color = CUGreen,
+    tint: Color = MaterialTheme.colorScheme.primary,
     icon: ImageVector? = null
 ) {
     Surface(
@@ -319,9 +319,9 @@ fun CubisTextField(
             focusedTextColor = MaterialTheme.colorScheme.onSurface,
             unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
             disabledTextColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
-            focusedBorderColor = CUGreen,
-            focusedLabelColor = CUGreen,
-            cursorColor = CUGreen,
+            focusedBorderColor = MaterialTheme.colorScheme.primary,
+            focusedLabelColor = MaterialTheme.colorScheme.primary,
+            cursorColor = MaterialTheme.colorScheme.primary,
             unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
             unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
             focusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -408,14 +408,14 @@ fun CubisAvatar(
     Surface(
         modifier = modifier.size(size),
         shape = CircleShape,
-        color = CUGreen.copy(alpha = 0.12f),
-        border = BorderStroke(1.dp, CUGreen.copy(alpha = 0.20f))
+        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.20f))
     ) {
         Box(contentAlignment = Alignment.Center) {
             Text(
                 text = letter.uppercase(),
                 style = MaterialTheme.typography.titleLarge,
-                color = CUGreen
+                color = MaterialTheme.colorScheme.primary
             )
         }
     }
@@ -433,7 +433,7 @@ fun CubisSectionTab(
     modifier: Modifier = Modifier
 ) {
     val backgroundColor by animateColorAsState(
-        targetValue = if (isSelected) CUGreen else Color.Transparent,
+        targetValue = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
         animationSpec = tween(200),
         label = "tabBg"
     )
@@ -443,7 +443,7 @@ fun CubisSectionTab(
         label = "tabContent"
     )
     val borderColor by animateColorAsState(
-        targetValue = if (isSelected) CUGreen else MaterialTheme.colorScheme.outlineVariant,
+        targetValue = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
         animationSpec = tween(200),
         label = "tabBorder"
     )

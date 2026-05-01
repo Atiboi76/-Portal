@@ -47,6 +47,7 @@ import com.ati.portal.ui.components.*
 import com.ati.portal.ui.theme.CULightGreen
 import com.ati.portal.ui.theme.CUGreen
 import com.ati.portal.ui.theme.CubisTheme
+import com.ati.portal.ui.theme.cubisReadableGreen
 
 @Composable
 fun LoginRoute(
@@ -261,7 +262,8 @@ private fun LoginContent(
             ) {
                 Text(
                     text = "Giriş Yap",
-                    style = MaterialTheme.typography.titleLarge
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = "Ders kayıt portalındaki hesabınla giriş yap.",
@@ -296,11 +298,12 @@ private fun LoginContent(
                         checked = uiState.rememberMe,
                         onCheckedChange = onRememberMeChange,
                         enabled = !uiState.isLoading,
-                        colors = CheckboxDefaults.colors(checkedColor = CUGreen)
+                        colors = CheckboxDefaults.colors(checkedColor = MaterialTheme.colorScheme.primary)
                     )
                     Text(
                         text = "Beni hatırla",
-                        style = MaterialTheme.typography.bodyMedium
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 }
 
@@ -337,15 +340,16 @@ private fun LoginContent(
                     Surface(
                         modifier = Modifier.size(44.dp),
                         shape = CircleShape,
-                        color = CUGreen.copy(alpha = 0.1f)
+                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
-                            Icon(Icons.Default.Restaurant, contentDescription = null, tint = CUGreen)
+                            Icon(Icons.Default.Restaurant, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                         }
                     }
                     Text(
                         text = "Yemekhane",
                         style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.weight(1f)
                     )
                     Icon(
@@ -697,7 +701,7 @@ private fun StudentSummaryCard(student: Student) {
                 Text(
                     text = student.gpa.ifBlank { "-" },
                     style = MaterialTheme.typography.headlineMedium,
-                    color = CUGreen,
+                    color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Light
                 )
             }
@@ -767,7 +771,7 @@ private fun GradesSection(
             modifier = Modifier.padding(vertical = 4.dp)
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Icon(Icons.Default.Info, contentDescription = null, tint = CUGreen)
+                Icon(Icons.Default.Info, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 Text(text = message, style = MaterialTheme.typography.bodyMedium)
             }
         }
@@ -796,7 +800,7 @@ private fun SemesterPickerPill(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(Icons.Default.CalendarToday, contentDescription = null, tint = CUGreen, modifier = Modifier.size(18.dp))
+            Icon(Icons.Default.CalendarToday, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
             Text(
                 text = text,
                 style = MaterialTheme.typography.titleSmall,
@@ -813,7 +817,7 @@ private fun CourseCard(course: Course) {
     val totalScore = course.totalScore.orEmpty()
     val gradeLabel = if (showTotalScore && totalScore.isNotBlank()) "Başarı" else "Harf"
     val gradeValue = if (showTotalScore && totalScore.isNotBlank()) totalScore else course.letterGrade.ifBlank { "-" }
-    val gradeColor = if (showTotalScore && totalScore.isNotBlank()) MaterialTheme.colorScheme.primary else CUGreen
+    val gradeColor = if (showTotalScore && totalScore.isNotBlank()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary
 
     CubisCard(contentPadding = PaddingValues(18.dp)) {
         Row(
@@ -833,13 +837,13 @@ private fun CourseCard(course: Course) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Surface(
                     shape = CircleShape,
-                    color = CUGreen.copy(alpha = 0.14f)
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
                 ) {
                     Icon(
                         Icons.Default.BarChart,
                         contentDescription = null,
                         modifier = Modifier.padding(7.dp).size(16.dp),
-                        tint = CUGreen
+                        tint = MaterialTheme.colorScheme.primary
                     )
                 }
                 CubisPill(text = course.code)
@@ -891,8 +895,8 @@ private fun CourseCard(course: Course) {
         if (course.detailsPath != null) {
             Surface(
                 shape = RoundedCornerShape(14.dp),
-                color = CUGreen.copy(alpha = 0.12f),
-                border = BorderStroke(1.dp, CUGreen.copy(alpha = 0.26f))
+                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.26f))
             ) {
                 Row(
                     modifier = Modifier
@@ -901,15 +905,15 @@ private fun CourseCard(course: Course) {
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Default.Folder, contentDescription = null, tint = CUGreen)
+                    Icon(Icons.Default.Folder, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Text(
                         text = "Ders Dokümanları",
                         modifier = Modifier.weight(1f),
                         style = MaterialTheme.typography.titleSmall,
-                        color = CUGreen,
+                        color = MaterialTheme.colorScheme.primary,
                         maxLines = 1
                     )
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = CUGreen)
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 }
             }
         }
@@ -1004,7 +1008,7 @@ private fun AttendanceCard(course: Course, absentHours: Int, onAbsentHoursChange
                     Text(
                         text = absentHours.toString(),
                         style = MaterialTheme.typography.headlineMedium,
-                        color = if (absentHours > maxHours - 3) MaterialTheme.colorScheme.error else CUGreen,
+                        color = if (absentHours > maxHours - 3) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.ExtraBold
                     )
                     Text(
@@ -1023,7 +1027,7 @@ private fun AttendanceCard(course: Course, absentHours: Int, onAbsentHoursChange
                 )
                 RoundCounterButton(
                     text = "+",
-                    tint = CUGreen,
+                    tint = MaterialTheme.colorScheme.primary,
                     onClick = { onAbsentHoursChange(absentHours + 1) }
                 )
             }
@@ -1179,7 +1183,7 @@ private fun ScheduleCard(item: ScheduleItem) {
                 Text(
                     text = times.getOrNull(0) ?: item.timeBlock,
                     style = MaterialTheme.typography.headlineSmall,
-                    color = CUGreen,
+                    color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.ExtraBold
                 )
                 Text(
@@ -1305,7 +1309,7 @@ private fun ExamCard(exam: ExamEvent, onEdit: () -> Unit, onDelete: () -> Unit) 
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
             TextButton(onClick = onDelete) { Text("Sil", color = MaterialTheme.colorScheme.error) }
-            TextButton(onClick = onEdit) { Text("Düzenle", color = CUGreen) }
+            TextButton(onClick = onEdit) { Text("Düzenle", color = MaterialTheme.colorScheme.primary) }
         }
     }
 }
@@ -1353,7 +1357,7 @@ private fun TranscriptSection(uiState: AuthUiState, onFetch: () -> Unit) {
                 Surface(
                     modifier = Modifier.size(82.dp),
                     shape = CircleShape,
-                    color = CUGreen.copy(alpha = 0.12f)
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(Icons.Default.School, contentDescription = null, tint = accent, modifier = Modifier.size(42.dp))
@@ -1438,7 +1442,7 @@ private fun CafeteriaSection(uiState: AuthUiState, onFetch: () -> Unit) {
     uiState.mealDays.forEach { day ->
         CubisCard {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(text = day.dayName, style = MaterialTheme.typography.titleSmall, color = CUGreen)
+                Text(text = day.dayName, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                 Text(text = day.totalCalories, style = MaterialTheme.typography.labelSmall)
             }
             day.meals.forEach { meal ->
@@ -1470,10 +1474,6 @@ private fun MapSection(uiState: AuthUiState, onDirections: (CampusBuilding) -> U
     }
 }
 
-@Composable
-private fun cubisReadableGreen(): Color {
-    return if (isSystemInDarkTheme()) CULightGreen else CUGreen
-}
 
 @Composable
 private fun EmptyStateCard(
@@ -1490,10 +1490,10 @@ private fun EmptyStateCard(
             Surface(
                 modifier = Modifier.size(74.dp),
                 shape = CircleShape,
-                color = CUGreen.copy(alpha = 0.12f)
+                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Icon(icon, contentDescription = null, tint = CUGreen, modifier = Modifier.size(36.dp))
+                    Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(36.dp))
                 }
             }
             Text(text = title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
@@ -1561,10 +1561,10 @@ private fun ExamImportDialog(
                         Surface(
                             modifier = Modifier.size(116.dp),
                             shape = CircleShape,
-                            color = CUGreen.copy(alpha = 0.12f)
+                            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
-                                Icon(Icons.Default.Plagiarism, contentDescription = null, tint = CUGreen, modifier = Modifier.size(64.dp))
+                                Icon(Icons.Default.Plagiarism, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(64.dp))
                             }
                         }
                         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
